@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خط إنتاج الكورس — من البريف للـSCORM</title>
+<meta name="description" content="العملية الكاملة لإنتاج كورس إلكتروني: ست مراحل، مخرجات كل مرحلة، بوابات جودة، وخط زمني — كنظام مرئي.">
+<style>
+  :root{
+    --cream:#faf5ec; --cream-2:#f3e9d8; --ink:#241a1c; --muted:#6f5f5a; --line:#e6d9c6;
+    --maroon:#7a1f2b; --maroon-2:#5b1620; --gold:#c6a15b; --gold-soft:#e6d3a8; --white:#fffdf8;
+    --ok:#2f8f5b; --bad:#b4453f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-size:16.5px;line-height:1.8;
+    font-family:"Segoe UI","Noto Naskh Arabic","Dubai","Sakkal Majalla",Tahoma,Arial,sans-serif}
+  a{color:var(--maroon)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,h4{margin:0;line-height:1.35}
+  .bar{position:sticky;top:0;z-index:30;background:rgba(250,245,236,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .bar-in{max-width:1120px;margin:0 auto;padding:11px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.95rem}
+  header.hero{padding:52px 0 34px;background:
+    radial-gradient(700px 300px at 85% -12%,rgba(198,161,91,.3),transparent 62%),
+    radial-gradient(500px 260px at 0 110%,rgba(122,31,43,.1),transparent 60%)}
+  .kicker{color:var(--gold);font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+  header.hero h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px}
+  header.hero p{color:#4c3d39;max-width:44em;margin:0}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .sec-head{max-width:44em;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(1.3rem,2.4vw,1.85rem);margin-bottom:8px}
+  .sec-head p{color:var(--muted);margin:0;font-size:.94rem}
+
+  /* pipeline */
+  .pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px}
+  @media (max-width:900px){.pipe{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:560px){.pipe{grid-template-columns:repeat(2,1fr)}}
+  .stage{
+    background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 12px;cursor:pointer;
+    font-family:inherit;text-align:start;color:inherit;transition:.16s;position:relative
+  }
+  .stage:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .stage.on{border-color:var(--maroon);box-shadow:0 0 0 2px rgba(122,31,43,.13)}
+  .stage .n{font-size:.7rem;color:var(--gold);font-weight:800;letter-spacing:.1em}
+  .stage b{display:block;font-size:.9rem;margin:4px 0 2px}
+  .stage span{font-size:.72rem;color:var(--muted)}
+  .stage::after{content:"";position:absolute;inset-inline-start:-9px;top:50%;width:9px;height:1px;background:var(--line)}
+  .stage:first-child::after{display:none}
+
+  .detail{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .detail h3{font-size:1.15rem;color:var(--maroon);margin-bottom:4px}
+  .detail .goal{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  @media (max-width:860px){.cols{grid-template-columns:1fr}}
+  .col h4{font-size:.82rem;color:var(--gold);letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase}
+  .col ul{margin:0;padding-inline-start:16px;font-size:.88rem;color:#4c3d39}
+  .col li{margin-bottom:6px}
+  .gate{
+    margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:14px;background:var(--cream-2);
+    font-size:.88rem;display:flex;gap:10px;align-items:flex-start
+  }
+  .gate .ic{flex:0 0 22px;height:22px;border-radius:50%;background:var(--maroon);color:#fff;display:flex;
+    align-items:center;justify-content:center;font-size:.7rem;font-weight:800;margin-top:4px}
+  .risk{margin-top:10px;font-size:.85rem;color:#7a2a24;background:#fbe9e8;border-radius:10px;padding:10px 12px}
+
+  /* gantt */
+  .gantt{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;overflow-x:auto}
+  .g-head,.g-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;min-width:620px}
+  .g-head{margin-bottom:6px}
+  .g-weeks{display:grid;grid-template-columns:repeat(8,1fr);font-size:.7rem;color:var(--muted);text-align:center}
+  .g-row{margin-bottom:8px}
+  .g-row .lbl{font-size:.8rem;font-weight:700}
+  .track{position:relative;height:24px;background:repeating-linear-gradient(90deg,#eef0f4 0 1px,transparent 1px 12.5%);border-radius:6px;background-color:var(--cream-2)}
+  .track i{position:absolute;top:3px;bottom:3px;border-radius:5px;background:linear-gradient(90deg,var(--maroon),#a03a48);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.68rem;font-weight:700}
+  .track i.gold{background:linear-gradient(90deg,#c6a15b,#dcc189);color:#3b2a12}
+  .track i.teal{background:linear-gradient(90deg,#2f6b63,#4a8f84)}
+  .legend2{display:flex;gap:14px;font-size:.75rem;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+  .legend2 i{width:12px;height:8px;border-radius:2px;display:inline-block;margin-inline-end:5px}
+
+  /* scorm */
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:820px){.checks{grid-template-columns:1fr}}
+  .check{display:flex;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.87rem}
+  .check .tick{flex:0 0 20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.66rem;margin-top:3px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:820px){.compare{grid-template-columns:1fr}}
+  .cmp{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .cmp h4{font-size:.95rem;margin-bottom:8px;color:var(--maroon)}
+  .cmp ul{margin:0;padding-inline-start:16px;font-size:.85rem;color:#4c3d39}
+  footer{background:var(--ink);color:#a99c93;font-size:.82rem;padding:24px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--gold-soft);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="#7a1f2b"/>
+        <path d="M12 29V17a8 8 0 0 1 16 0v12" fill="none" stroke="#c6a15b" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 29h4v-5h4v-5h4v-5" fill="none" stroke="#faf5ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      خط إنتاج الكورس
+    </div>
+    <span style="font-size:.78rem;color:var(--muted)">٦ مراحل · ٤ بوابات جودة</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">النظام</div>
+    <h1>من البريف للـSCORM: خط إنتاج فيه بوابة قبل كل خطوة</h1>
+    <p>مش «تصميم كورس» كخطوة واحدة. العملية ست مراحل، كل مرحلة ليها مدخلات ومخرجات ومعيار قبول — ولو المعيار مش متحقق، مفيش انتقال للمرحلة اللي بعدها. ده اللي بيمنع إن المشروع يوصل للتسليم بمشكلة في المحتوى أو في الملف.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>المراحل</h2>
+      <p>اضغط أي مرحلة تشوف مدخلاتها، مخرجاتها، ومعيار القبول.</p>
+    </div>
+    <div class="pipe" id="pipe"></div>
+    <div class="detail" id="detail"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>الخط الزمني (كورس ٥ موديولات)</h2>
+      <p>ثمانية أسابيع، بمراحل متوازية: التطوير بيبدأ قبل ما التصميم كله يخلص، والمراجعة بتمشي مع التطوير.</p>
+    </div>
+    <div class="gantt">
+      <div class="g-head">
+        <span></span>
+        <div class="g-weeks"><span>أ١</span><span>أ٢</span><span>أ٣</span><span>أ٤</span><span>أ٥</span><span>أ٦</span><span>أ٧</span><span>أ٨</span></div>
+      </div>
+      <div id="gantt"></div>
+      <div class="legend2">
+        <span><i style="background:var(--maroon)"></i>عمل أساسي</span>
+        <span><i style="background:#c6a15b"></i>مراجعة واعتماد</span>
+        <span><i style="background:#2f6b63"></i>اختبار ونشر</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>قائمة فحص التسليم</h2>
+      <p>الحاجات اللي بتتأكد قبل ما الحزمة تتحسب «جاهزة» — كلها بتتفحص على Moodle تجريبي، مش على الجهاز بس.</p>
+    </div>
+    <div class="checks" id="checks"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>SCORM 1.2 ولا 2004؟</h2>
+      <p>الاختيار بيحدده الـLMS واللي محتاجه من تقارير — مش الأحدث دايمًا هو الصح.</p>
+    </div>
+    <div class="compare">
+      <div class="cmp">
+        <h4>SCORM 1.2</h4>
+        <ul>
+          <li>مدعوم في كل أنظمة الـLMS تقريبًا، حتى القديمة</li>
+          <li>تتبّع أساسي: مكتمل/غير مكتمل، درجة، وقت</li>
+          <li>مفيش تقارير تفاعل مفصّلة (أنهي اختيار اتاخد)</li>
+          <li>الأخف في التعارض والمشاكل عند الرفع</li>
+        </ul>
+      </div>
+      <div class="cmp">
+        <h4>SCORM 2004</h4>
+        <ul>
+          <li>تتبّع أدق: كل تفاعل وكل إجابة على حدة</li>
+          <li>تسلسل ومتطلبات بين الموديولات (sequencing)</li>
+          <li>بيحتاج دعم أوسع في الـLMS وإعداد أدق</li>
+          <li>أنسب لما التقرير مطلوب فيه سلوك المتدرب</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> خط إنتاج الكورس — فاطمة عبد الفتاح.</span>
+    <span><a href="https://github.com/karoura00-lab" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var STAGES = [
+    {
+      n:"٠١", t:"تحليل", s:"بريف ونطاق",
+      goal:"نعرف مين المتدرب، إيه السلوك اللي عايزينه يتغير، وإيه اللي هيقيس التغيير ده.",
+      inputs:["بريف العميل والمادة الخام","جمهور المتدرب وعددهم","الـLMS المستخدم وإمكاناته"],
+      outputs:["وثيقة نطاق من صفحة واحدة","مخطط تعليمي (أهداف + تسلسل)","قائمة اللي محتاجه من العميل ومواعيده"],
+      tools:["مقابلة ٣٠ دقيقة","تحليل المهمة (task analysis)","مصفوفة أهداف ↔ تقييم"],
+      gate:"العميل بيوافق على الأهداف والقائمة اللي محتاجينها كتابةً — قبل أي تصميم.",
+      risk:"أخطر مرحلة لو اتخطّت: تصميم كامل على هدف غلط بيتهد في الآخر."
+    },
+    {
+      n:"٠٢", t:"تصميم", s:"سكربت وسيناريو",
+      goal:"نحوّل المادة لشاشات: كل شاشة بنصها وتفاعلها وتغذيتها الراجعة.",
+      inputs:["المخطط التعليمي المعتمد","المادة العلمية من خبير الموضوع","هوية الشركة البصرية"],
+      outputs:["سكربت كامل شاشة بشاشة","خريطة تفاعلات (قرارات، تمارين)","نموذج شاشة واحدة (prototype)"],
+      tools:["سكربت في مستند مشترك","Storyline للنموذج","مراجعة لغوية عربي RTL"],
+      gate:"اعتماد السكربت ونموذج الشاشة — التطوير مش بيبدأ قبل كده.",
+      risk:"التغذية الراجعة اللي بتقول «غلط» من غير سبب — بتخلّي التمرين بلا تعلّم."
+    },
+    {
+      n:"٠٣", t:"تطوير", s:"بناء الموديول",
+      goal:"تحويل السكربت لموديول شغّال على Storyline أو HTML، بالتفاعلات والدرجات.",
+      inputs:["سكربت معتمد","أصول بصرية (ألوان، أيقونات، صور)","إعدادات الدرجات والتتبّع"],
+      outputs:["ملف Storyline قابل للتعديل","موديول تفاعلي كامل","حزمة SCORM أولية"],
+      tools:["Articulate Storyline","HTML/CSS/JS للموديولات المخصصة","اختبار على المتصفحات"],
+      gate:"موديول أول كامل بيشتغل من أوله لآخره على المتصفح — قبل بناء الباقي.",
+      risk:"بناء ٥ موديولات على نمط مش عاجب العميل — بيتصلّح في الأول بسعر أرخص بكتير."
+    },
+    {
+      n:"٠٤", t:"مراجعة", s:"محتوى وتجربة",
+      goal:"نشيل الأخطاء العلمية واللغوية، ونتأكد إن التفاعل مفهوم لشخص أول مرة يشوفه.",
+      inputs:["الموديول المبني","قائمة معايير المراجعة","مراجع من العميل"],
+      outputs:["قائمة ملاحظات مرقّمة","نسخة معدّلة","سجل تغييرات (إيه اللي اتغير وليه)"],
+      tools:["مراجعة على ٣ مستويات: علمي، لغوي، تجربة","اختبار مع ٣ مستخدمين","تعليقات على الشاشة"],
+      gate:"كل ملاحظة حرجة مقفولة، ومفيش ملاحظة «مفتوحة بدون قرار».",
+      risk:"ملاحظات بترجع من غير ترقيم — بتتوه، وبتتكرر، والمشروع بيلف في مكانه."
+    },
+    {
+      n:"٠٥", t:"نشر", s:"رفع واختبار",
+      goal:"الحزمة ترفع على الـLMS وتتبّع صح: مين بدأ، مين خلّص، ودرجاته إيه.",
+      inputs:["حزمة SCORM نهائية","بيانات دخول LMS تجريبي","بيانات المتدربين للاختبار"],
+      outputs:["حزمة مرفوعة ومختبرة","تقرير اختبار تتبّع","دليل المدرّب"],
+      tools:["Moodle تجريبي","SCORM 1.2 / 2004","اختبار بثلاث حسابات متدرب"],
+      gate:"التتبّع والدرجات صح على LMS حقيقي — مش على الجهاز.",
+      risk:"الحزمة بتشتغل محليًا وبتحصل مشكلة في التتبع بعد الرفع — بتظهر بعد التسليم."
+    },
+    {
+      n:"٠٦", t:"قياس", s:"تقرير وأثر",
+      goal:"نقرأ الأرقام ونقول إيه اللي اشتغل وإيه اللي محتاج تعديل في النسخة الجاية.",
+      inputs:["تقارير الـLMS بعد أسبوعين","آراء المتدربين","نسبة الإكمال والدرجات"],
+      outputs:["تقرير قياس من صفحتين","قائمة تعديلات للنسخة التانية","توصية بالتوسّع أو التوقف"],
+      tools:["تقارير Moodle","استبيان قصير (٣ أسئلة)","مقارنة قبل/بعد"],
+      gate:"العميل عنده رقم واحد على الأقل يقرر بيه الخطوة الجاية.",
+      risk:"التسليم بيقف عند «الكورس اترفع» — والنتيجة الحقيقية مش معروفة."
+    }
+  ];
+
+  var pipe = document.getElementById('pipe'), detail = document.getElementById('detail');
+  STAGES.forEach(function(st, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'stage' + (i === 0 ? ' on' : '');
+    b.innerHTML = '<div class="n">' + st.n + '</div><b>' + st.t + '</b><span>' + st.s + '</span>';
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(pipe.children, function(c){ c.classList.remove('on'); });
+      b.classList.add('on');
+      render(i);
+    });
+    pipe.appendChild(b);
+  });
+
+  function list(arr){ return '<ul>' + arr.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+
+  function render(i){
+    var st = STAGES[i];
+    detail.innerHTML =
+      '<h3>' + st.n + ' — ' + st.t + ': ' + st.s + '</h3>' +
+      '<p class="goal">' + st.goal + '</p>' +
+      '<div class="cols">' +
+        '<div class="col"><h4>المدخلات</h4>' + list(st.inputs) + '</div>' +
+        '<div class="col"><h4>المخرجات</h4>' + list(st.outputs) + '</div>' +
+        '<div class="col"><h4>الأدوات</h4>' + list(st.tools) + '</div>' +
+      '</div>' +
+      '<div class="gate"><span class="ic">✓</span><div><b>بوابة الجودة:</b> ' + st.gate + '</div></div>' +
+      '<div class="risk"><b>الخطر الشائع:</b> ' + st.risk + '</div>';
+  }
+  render(0);
+
+  /* gantt: week spans out of 8 */
+  var G = [
+    {l:"تحليل", s:0, e:1.2, c:""},
+    {l:"تصميم وسكربت", s:1, e:2.6, c:""},
+    {l:"نموذج + اعتماد", s:2.2, e:0.8, c:"gold"},
+    {l:"تطوير الموديولات", s:3, e:3.2, c:""},
+    {l:"مراجعة محتوى", s:3.6, e:2.2, c:"gold"},
+    {l:"اختبار LMS", s:6.2, e:1.1, c:"teal"},
+    {l:"تسليم وقياس", s:7.1, e:0.9, c:"teal"}
+  ];
+  var gEl = document.getElementById('gantt');
+  G.forEach(function(g){
+    var row = document.createElement('div');
+    row.className = 'g-row';
+    var left = (g.s / 8) * 100, width = (g.e / 8) * 100;
+    row.innerHTML = '<div class="lbl">' + g.l + '</div>' +
+      '<div class="track"><i class="' + g.c + '" style="inset-inline-start:' + left + '%;width:' + width + '%">' +
+      (width > 12 ? 'أ' + Math.round(g.s + 1) + '–أ' + Math.round(g.s + g.e) : '') + '</i></div>';
+    gEl.appendChild(row);
+  });
+
+  var CHECKS = [
+    "الحزمة بترفع على Moodle من غير أخطاء manifest",
+    "حالة الإكمال بتتسجل صح بعد آخر شاشة",
+    "الدرجة النهائية مطابقة للوزن المحدد في التصميم",
+    "الشهادة بتظهر بعد الإكمال (لو مفعّلة)",
+    "كل شاشة بتتظبط على موبايل وتابلت",
+    "النصوص العربية بدون كلمات مقطوعة أو اتجاه مقلوب",
+    "الصوت والفيديو بيشتغلوا على سرعة شبكة ضعيفة",
+    "مفيش رابط خارجي بيفضل صفحة بيضاء لو الشبكة مقفولة",
+    "التنقّل ممكن بالكيبورد بدون ماوس",
+    "الحزمة أقل من الحد الأقصى لحجم الرفع في الـLMS"
+  ];
+  var cEl = document.getElementById('checks');
+  CHECKS.forEach(function(c){
+    var d = document.createElement('div');
+    d.className = 'check';
+    d.innerHTML = '<span class="tick">✓</span><span>' + c + '</span>';
+    cEl.appendChild(d);
+  });
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
